@@ -54,6 +54,9 @@ Designed in a **two-tier (double-NAT) topology** behind a primary household rout
    * **Bridge Ports:** Left blank (creates an internal-only virtual switch isolated from the physical LAN).
    * **VLAN Aware:** **Enabled** (allows 802.1Q VLAN tagging directly between pfSense and guest VMs).
 
+<img width="960" height="540" alt="network" src="https://github.com/user-attachments/assets/e1c20b0f-dd8e-4021-9552-4d1d239e6785" />
+
+
 ### 3. pfSense CE Virtual Machine Provisioning (VM 100)
 1. Downloaded, extracted, and uploaded `pfSense-CE-2.9.0-RELEASE-amd64.iso` to `local (pve)` ISO storage.
 2. Provisioned **VM 100 (`pfSense`)**:
@@ -63,6 +66,11 @@ Designed in a **two-tier (double-NAT) topology** behind a primary household rout
    * **Network Interfaces:** `net0` (`VirtIO`) attached to **`vmbr0`** (WAN); `net1` (`VirtIO`) attached to **`vmbr1`** (LAN).
 3. Assigned interfaces via the pfSense console (`vtnet0` = WAN at `192.168.50.251/24`, `vtnet1` = LAN at `10.10.10.1/24` with DHCP enabled).
 
+<img width="960" height="540" alt="Screenshot 2026-11-13 192937" src="https://github.com/user-attachments/assets/729bea81-208c-4e30-8df3-a7b3e646090c" />
+<img width="960" height="540" alt="Screenshot 2026-11-13 192952" src="https://github.com/user-attachments/assets/6792e21c-0347-4d80-908d-6f7d7d2183d9" />
+<img width="960" height="540" alt="Screenshot 2026-11-13 193024" src="https://github.com/user-attachments/assets/e5732aac-c6de-4678-a73b-8ce069ea5328" />
+<img width="960" height="540" alt="Screenshot 2026-11-13 194641" src="https://github.com/user-attachments/assets/1bf86eb5-4c9d-4eaf-844f-b7dec4b06b63" />
+
 ### 4. WAN Web Configurator Access & Troubleshooting
 * **Issue:** By default, pfSense blocks RFC 1918 private networks and incoming management connections on the WAN interface (`192.168.50.251`), blocking browser access from the desktop (`192.168.50.174`). Temporarily disabling packet filtering (`pfctl -d`) allowed initial login, but reloading firewall rules immediately terminated the session.
 * **Resolution:** Opened the pfSense shell via the Proxmox console (`Option 8`) and added a permanent WAN allow rule using `easyrule`:
@@ -70,6 +78,8 @@ Designed in a **two-tier (double-NAT) topology** behind a primary household rout
   easyrule pass wan tcp 192.168.50.0/24 192.168.50.251 443
   ```
 * Disabled **Block private networks and loopback addresses** under **Interfaces -> WAN** so upstream traffic from `192.168.50.0/24` passes cleanly.
+
+<img width="960" height="540" alt="Screenshot 2026-11-13 200334" src="https://github.com/user-attachments/assets/48dee1f9-a094-4bbe-b5cd-4bd5d098e138" />
 
 ### 5. 802.1Q VLAN Configuration (`VLAN 20` & `VLAN 30`)
 1. **Define VLAN Tags:** Under **Interfaces -> Assignments -> VLANs**, created two 802.1Q VLAN tags on parent interface **`vtnet1`**:
