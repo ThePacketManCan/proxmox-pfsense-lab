@@ -14,38 +14,9 @@ Designed in a **two-tier (double-NAT) topology** behind a primary household rout
 
 ## Network Topology
 
-```text
-[ Spectrum ISP Modem ]
-          │
-          ▼ (WAN)
-[ Asus Home Router ]  ──►  Primary Gateway: 192.168.50.1/24 (Wi-Fi & Home LAN)
-          │
-          ▼ (Ethernet)
-[ Desktop Switch ]    ──►  Hardwired connections for Personal PC & Xbox
-          │
-          ▼ (Single Ethernet Uplink via nic0)
-┌─────────────────────────────────────────────────────────────────────────┐
-│ Lenovo ThinkCentre Neo 5 (Proxmox VE 9.2.2 Hypervisor)                  │
-│                                                                         │
-│  ┌───────────────────────────────────────────────────────────────────┐  │
-│  │ vmbr0 (Linux Bridge — Bridged to physical nic0)                   │  │
-│  │  ├─ Proxmox Management UI: 192.168.50.250/24 (GW: 192.168.50.1)   │  │
-│  │  └─ pfSense VM WAN (vtnet0): 192.168.50.251/24 (GW: 192.168.50.1) │  │
-│  └───────────────────────────────────────────────────────────────────┘  │
-│                                    │                                    │
-│                          [ pfSense CE VM (ID 100) ]                     │
-│                            2 vCPU (host), 2GB RAM                       │
-│                                    │                                    │
-│  ┌─────────────────────────────────▼─────────────────────────────────┐  │
-│  │ vmbr1 (Isolated Linux Bridge — VLAN Aware: Yes, No Physical Port) │  │
-│  │  ├─ Base Lab LAN (vtnet1): 10.10.10.1/24                          │  │
-│  │  ├─ VLAN 20 — Servers_Lab (vtnet1.20): 10.10.20.1/24              │  │
-│  │  └─ VLAN 30 — Security_Testing (vtnet1.30): 10.10.30.1/24         │  │
-│  └───────────────────────────────────────────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────────────────┘
-```
+<img width="1213" height="1370" alt="Network lab typology" src="https://github.com/user-attachments/assets/d6e7816a-9d4f-43e5-8d12-c22e011c056d" />
 
----
+
 
 ## IP Addressing & Subnet Allocation
 
